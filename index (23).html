@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screavia — Your Moments. Our Creators.</title>
+<meta name="description" content="Book on-demand reel makers for events, businesses, weddings and everyday moments.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06080A;--s1:#0C1113;--line:#1F2A2C;--line2:#2D3B3D;--text:#F2F5EE;--muted:#98A4A1;--lime:#C8FF3A;--gold:#FFC857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+body:before{content:"";position:absolute;inset:0 0 auto;height:950px;background:radial-gradient(60% 55% at 78% 6%,#c8ff3a1c,transparent 70%),radial-gradient(45% 45% at 6% 32%,#13403a55,transparent 70%);pointer-events:none}
+main,footer{position:relative;z-index:1}
+h1,h2,h3,.brand,.price,.number strong,.statline strong{font-family:'Bricolage Grotesque',Manrope,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1180px,92%);margin:auto}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#06080Add;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0f;z-index:30;padding:0 4%}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem;letter-spacing:-.04em}
+.mark{background:var(--lime);clip-path:polygon(0 0,100% 50%,0 100%);width:20px;height:24px;display:inline-block}
+.navlinks{display:flex;gap:30px;align-items:center;font-size:.92rem;font-weight:600;color:#c9d1ce}
+.navlinks a:hover{color:var(--lime)}.navlinks .btn{color:inherit}
+.btn{border-radius:99px;padding:14px 26px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.25s}
+.btn-lime{background:linear-gradient(180deg,#d8ff66,#b9f21f);color:#0a1002;box-shadow:inset 0 1px 0 #fff7,0 12px 30px -12px #c8ff3a99}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff7,0 18px 36px -12px #c8ff3acc}
+.btn-outline{border:1px solid var(--line2);background:#ffffff08;color:var(--text)}
+.btn-outline:hover{border-color:var(--lime);color:var(--lime)}
+.nav .btn-outline{padding:10px 20px}.nav .btn-lime{padding:11px 22px;color:#0a1002}
+.hero{min-height:660px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:72px 0 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--lime);font-weight:700;font-size:.86rem;padding:7px 15px 7px 12px;border:1px solid #c8ff3a33;background:#c8ff3a0d;border-radius:99px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.9rem);line-height:1;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px}
+.lime{color:var(--lime)}
+.lead{font-size:1.12rem;color:#b4bfbc;line-height:1.7;max-width:470px}
+.hero-actions{display:flex;gap:12px;margin:30px 0;flex-wrap:wrap}
+.avs{display:inline-flex;margin-right:14px;vertical-align:middle}.avs i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);margin-left:-9px;background:linear-gradient(135deg,#c8ff3a,#2a5b4a)}.avs i:first-child{margin-left:0}.avs i:nth-child(2){background:linear-gradient(135deg,#ffc857,#7a4b1f)}.avs i:nth-child(3){background:linear-gradient(135deg,#8fd3c4,#1d4a3d)}.avs i:nth-child(4){background:linear-gradient(135deg,#e8efe0,#59695f)}
+.hero-visual{height:540px;position:relative;display:flex;align-items:center;justify-content:center}
+.hero-visual:before{content:"";position:absolute;width:min(400px,84%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c8ff3a30,transparent 68%)}
+.hero-visual:after{content:"";position:absolute;width:min(450px,96%);aspect-ratio:1;border-radius:50%;border:1px solid #c8ff3a38}
+.video-stack{position:relative;width:min(292px,72%);aspect-ratio:9/16;border:8px solid #11181a;border-radius:42px;overflow:hidden;transform:rotate(-4deg);background:#111;box-shadow:0 0 0 1px #34413f,0 45px 90px -20px #000;z-index:1}
+.hero-reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease}.hero-reel.active{opacity:1}
+.video-stack:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0005,transparent 28%,transparent 52%,#000b);pointer-events:none}
+.reel-caption{position:absolute;z-index:2;bottom:28px;left:20px;right:20px;font-weight:700;font-size:1.05rem}
+.reel-caption small{display:block;color:var(--lime);font-size:.7rem;letter-spacing:.08em;margin-bottom:5px}
+.reel-dots{position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.reel-dot{width:6px;height:6px;border-radius:20px;background:#ffffff66;transition:.25s}.reel-dot.active{width:20px;background:var(--lime)}
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:#0c1214cc;backdrop-filter:blur(14px);border:1px solid #ffffff1a;border-radius:16px;padding:12px 17px;font-weight:600;font-size:.9rem;box-shadow:0 20px 40px -12px #000a}
+.float b{color:var(--text);font-weight:700}.float .i{font-size:20px;color:var(--lime)}
+.f1{top:78px;left:0}.f2{bottom:78px;right:0}
+.statsbar{border-block:1px solid var(--line);background:#0a0e0f;padding:22px 0}
+.statline{display:flex;justify-content:center;gap:72px;flex-wrap:wrap}
+.statline div{display:flex;align-items:center;gap:12px}.statline .i{font-size:22px;color:var(--lime)}.statline strong{font-size:1.05rem;font-weight:700;color:var(--text)}
+.section{padding:104px 0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.sectionhead h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.06;letter-spacing:-.04em;font-weight:800;margin:20px 0 0}
+.sectionhead p{color:var(--muted);max-width:400px;margin:0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature,.package,.testimonial,.faqitem,.businessbox{background:linear-gradient(160deg,#141b1d,#0c1113);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:inset 0 1px 0 #ffffff0a}
+.feature{transition:border-color .25s}.feature:hover{border-color:#c8ff3a45}
+.ico{width:46px;height:46px;border-radius:14px;background:#c8ff3a12;border:1px solid #c8ff3a2e;display:flex;align-items:center;justify-content:center;margin-bottom:22px;color:var(--lime);font-size:22px}
+.feature h3{margin:0 0 8px;font-size:1.1rem;font-weight:700;letter-spacing:-.01em}.feature p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.package{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:18px}
+.packimage{border-radius:16px;min-height:290px;display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:76px;background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/28px 28px,linear-gradient(150deg,#1d4a3d,#0b1714)}
+.packimage.alt{background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/28px 28px,linear-gradient(150deg,#3a5214,#0e140a)}
+.packimage .i{stroke-width:1.2}
+.price{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;color:var(--lime);line-height:1.2}.price small{font-family:Manrope,sans-serif;font-size:.75rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.package h3{margin:6px 0 2px;font-size:1.4rem;letter-spacing:-.02em}.package p{color:var(--muted);font-size:.92rem;margin:0}
+.checks{padding:0;list-style:none;line-height:2.05;color:#cfd8d4;font-size:.92rem;margin:14px 0}.checks li:before{content:"✓";color:var(--lime);font-weight:800;margin-right:10px}
+.package .btn{margin-top:6px;padding:12px 22px}
+.why{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.why h2{letter-spacing:-.04em;line-height:1.08;margin:20px 0;font-weight:800}
+.numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.number{padding:36px 22px;border:1px solid var(--line);background:linear-gradient(160deg,#141b1d,#0c1113);border-radius:22px;text-align:center}
+.number strong{font-size:2.9rem;font-weight:800;letter-spacing:-.04em;display:block;line-height:1.1}.number span{color:var(--muted);font-size:.92rem;font-weight:600}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.testimonial p{font-size:1.08rem;line-height:1.65;color:#dde4e0;margin:0 0 22px}.testimonial .stars{color:var(--gold);letter-spacing:2px;margin-top:2px}.person{font-weight:700}
+.partner{background:linear-gradient(120deg,#0f1517,#0a0e0f);border-block:1px solid var(--line)}
+.partnergrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.partnergrid h2{font-size:clamp(2.2rem,4vw,3.1rem);letter-spacing:-.04em;line-height:1.06;font-weight:800;margin:20px 0}
+.benefits{list-style:none;padding:0;margin:0}.benefits li{padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:16px}.benefits li:last-child{border:0}.benefits li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime);flex:none}
+.faqgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.faqgrid h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;line-height:1.08;font-weight:800;margin:20px 0 28px}
+.faqitem{padding:0;margin-bottom:12px;border-radius:18px}
+.faqquestion{width:100%;text-align:left;background:none;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;font-weight:700}.faqquestion span{color:var(--lime)}
+.faqanswer{display:none;color:var(--muted);padding:0 24px 22px;line-height:1.65}.faqitem.open .faqanswer{display:block}
+.businessbox h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.04em;margin:18px 0 8px}.businessbox{padding:44px 48px}
+.offer{margin:40px 0 20px;background:linear-gradient(120deg,#d8ff5a,#b2ec1a);color:#0a1002;border-radius:28px;padding:48px 52px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 40px 80px -36px #c8ff3a88}
+.offer h2{margin:14px 0 8px;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em;line-height:1.1}
+.offer .eyebrow{border-color:#0a100233;background:#0a100210}.offer .eyebrow:before{background:#0a1002;box-shadow:none}
+.offer .btn{background:#0a1002;color:var(--lime)}.offer .btn:hover{transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);padding:60px 0 36px;color:var(--muted);margin-top:60px}
+.footerrow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.footerrow .brand{color:var(--text)}
+.footerlinks{display:flex;gap:28px;flex-wrap:wrap;font-weight:600;color:#c3ccc9}.footerlinks a:hover{color:var(--lime)}
+.fine{border-top:1px solid var(--line);margin-top:36px;padding-top:22px;font-size:.82rem;text-align:center;color:#6f7b79}
+.modal{display:none;position:fixed;inset:0;background:#000c;backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}
+.modalbox{width:min(540px,100%);max-height:90vh;overflow:auto;background:#0e1315;border:1px solid var(--line2);border-radius:26px;padding:34px;box-shadow:0 50px 100px -30px #000}
+.modalbox h2{margin:0 0 8px;font-size:1.7rem;letter-spacing:-.03em}
+.close{float:right;background:#ffffff0d;color:var(--text);font-size:1.3rem;width:36px;height:36px;border-radius:50%}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}.field label{font-size:.85rem;font-weight:600;color:#cdd5d2}
+.field input,.field select,.field textarea{width:100%;background:#080b0c;border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:13px 14px;font:inherit;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 3px #c8ff3a22}
+.field textarea{min-height:90px}.full{grid-column:1/-1}
+.toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--lime);color:#0a1002;padding:14px 24px;border-radius:99px;z-index:120;font-weight:700;box-shadow:0 10px 40px #0009;max-width:92%;text-align:center}.toast.show{display:block}
+.reel-track{position:absolute;inset:0;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.reel-slide{height:100%;background:#0c1113}.reel-slide video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-bar{position:absolute;z-index:4;left:20px;right:20px;bottom:14px;height:3px;border-radius:9px;background:#ffffff33;overflow:hidden}.reel-bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:9px;transition:width .6s ease}
+.reel-caption{bottom:34px}
+@media(max-width:850px){.navlinks{gap:12px}.navlinks a:not(.booklink){display:none}.hero{grid-template-columns:1fr;padding-top:44px;gap:20px}.hero-visual{height:480px}.section{padding:72px 0}.features{grid-template-columns:repeat(2,1fr)}.packages{grid-template-columns:1fr}.why,.partnergrid,.faqgrid{grid-template-columns:1fr;gap:36px}.sectionhead{display:block}.sectionhead p{margin-top:14px}.testimonials{grid-template-columns:1fr}.offer{padding:36px 32px}.statline{gap:28px}}
+@media(max-width:500px){.nav{height:68px}.brand{font-size:1.25rem}.navlinks .booklink{padding:10px 16px;font-size:.85rem}.hero h1{letter-spacing:-.035em}.hero-visual{height:440px}.f1{top:30px}.f2{bottom:30px}.features{gap:10px}.feature{padding:20px}.package{grid-template-columns:1fr}.packimage{min-height:160px}.offer{display:block;padding:30px 24px}.offer .btn{margin-top:20px;width:100%}.businessbox{padding:30px 24px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.modalbox{padding:24px}}
+/* edge-to-edge layout */
+:root{--gutter:clamp(16px,4.5vw,72px)}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip}
+.nav{padding-left:var(--gutter);padding-right:var(--gutter)}
+.wrap,.hero.wrap,.section.wrap,section.wrap{width:100%;max-width:none;margin:0;padding-left:var(--gutter);padding-right:var(--gutter)}
+.statline{padding-left:var(--gutter);padding-right:var(--gutter)}
+.statline{justify-content:space-evenly;gap:24px 40px}
+.section.partner{padding-left:0;padding-right:0}
+#contact{padding:0}
+#contact .offer{margin:0;border-radius:0;padding:56px var(--gutter);box-shadow:none}
+footer{margin-top:0}
+.partner,.statsbar{width:100%}
+/* stat boxes: equal, contained sizes */
+.why>*,.partnergrid>*,.faqgrid>*{min-width:0}
+.numbers{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;width:100%}
+.number{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px 12px;min-height:150px}
+.number strong{font-size:clamp(1.9rem,8vw,2.9rem);white-space:nowrap;line-height:1.1}
+.number.long strong{font-size:clamp(1.35rem,6.2vw,2.3rem)}
+.number span{font-size:clamp(.78rem,3.2vw,.92rem);line-height:1.3;text-align:center}
+@media(max-width:500px){.numbers{gap:10px}.number{padding:22px 8px;min-height:130px;border-radius:18px}}
+.packimage{padding:0;overflow:hidden;position:relative}.packimage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:500px){.packimage{min-height:360px}.packimage img{object-fit:contain}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   SCREAVIA - ONE FIREBASE CONFIG FOR THE WHOLE WEBSITE
+   Paste your Firebase Web App settings here (Firebase Console >
+   Project settings > Your apps). It is used by the Creator
+   registration page and the Admin console.
+   ============================================================ */
+window.SCREAVIA_FIREBASE_CONFIG = {
+  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_FIREBASE_APP_ID"
+};
+</script>
+</head>
+<body>
+<header class="nav">
+<a class="brand" href="#home"><i class="mark"></i><span>Screavia</span></a>
+<nav class="navlinks"><a href="#services">Services</a><a href="#partner">Become a Partner</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn btn-outline" href="#app">Download App</a><button class="btn btn-lime booklink" onclick="openBooking('Quick Shoot')">Book Now</button></nav>
+</header>
+<main>
+<section class="hero wrap" id="home">
+<div>
+<div class="eyebrow">Your moments. Our creators.</div>
+<h1>Reel Creator's<br>on-demand<br><span class="lime">Reel-Maker</span> app</h1>
+<p class="lead">Shoot, edit and deliver stunning reels at your event. In just <b class="lime">10 minutes!</b></p>
+<div class="hero-actions"><button class="btn btn-lime" onclick="openBooking()">Book a Creator</button><a class="btn btn-outline" href="#services"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Watch how it works</a></div>
+<div style="color:#aab0b0;font-size:.85rem"><span class="avs"><i></i><i></i><i></i><i></i></span><b class="lime">10</b> creators registered · <b class="lime">50+</b> reels delivered</div>
+</div>
+<div class="hero-visual">
+<div class="float f1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Reels in 10 Minutes</b></div><div class="video-stack" id="reelShowcase"><div class="reel-track" id="reelTrack"></div><div class="reel-caption"><small>SCREAVIA CREATOR</small><span id="reelTitle">Party moments</span></div><div class="reel-bar"><i id="reelBar"></i></div></div><div class="float f2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Creator near you</b></div>
+</div>
+</section>
+<div class="statsbar"><div class="wrap statline"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>Reels in 10 Minutes</strong></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Now Serving Anantapur</strong></div></div></div>
+<section class="section wrap" id="services">
+<div class="sectionhead"><div><div class="eyebrow">Why Screavia</div><h2>Everything you need.<br><span class="lime">Nothing to worry about.</span></h2></div><p>Book a trained creator for your special moments. Shoot, edit and share—all in one seamless experience.</p></div>
+<div class="features">
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Verified Creators</h3><p>ID verified and background screened.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z"/></svg></div><h3>Trained & Certified</h3><p>Professional creators, ready to capture your story.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Reels in 10 Minutes</h3><p>Fast shooting, editing and delivery.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Live Tracking</h3><p>Track your creator in real-time.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3>Instant Booking</h3><p>Book in seconds and get confirmed.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Shot on iPhone</h3><p>Creators use capable iPhone cameras.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></div><h3>From Shoot to Share</h3><p>Get ready-to-post reels at your event.</p></div>
+<div class="feature"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div><h3>Customer Support</h3><p>Help when you need it, every step of the way.</p></div>
+</div>
+</section>
+<section class="section wrap" id="packages">
+<div class="sectionhead"><div><div class="eyebrow">Packages</div><h2>Choose the perfect <span class="lime">package</span></h2></div><p>Simple. Flexible. Transparent.</p></div>
+<div class="packages">
+<article class="package"><div class="packimage"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUwIDAgMzAwIDUwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFmNWE0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MTIwZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2NyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmM3YTYyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQyYTIyIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOGZmM2EiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzhmZjNhIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHg9Ii0yMDAiIHk9IjAiIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIiBmaWxsPSJ1cmwoI2JnKSIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMzAiIHI9IjIxMCIgZmlsbD0idXJsKCNnbG93KSIvPgo8ZyBvcGFjaXR5PSIuMDgiIHN0cm9rZT0iI2ZmZiI+PHBhdGggZD0iTTAgMTAwaDQwME0wIDIwMGg0MDBNMCAzMDBoNDAwTTAgNDAwaDQwME0xMDAgMHY1MDBNMjAwIDB2NTAwTTMwMCAwdjUwMCIvPjwvZz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTYgMjAwIDI1MCkiPgo8cmVjdCB4PSIxMDgiIHk9IjYyIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjM3MiIgcng9IjMwIiBmaWxsPSIjMGEwZjBlIiBzdHJva2U9IiNjOGZmM2EiIHN0cm9rZS13aWR0aD0iMyIvPgo8cmVjdCB4PSIxMTgiIHk9IjcyIiB3aWR0aD0iMTY0IiBoZWlnaHQ9IjM1MiIgcng9IjIyIiBmaWxsPSJ1cmwoI3NjcikiLz4KPHJlY3QgeD0iMTY2IiB5PSI3OCIgd2lkdGg9IjY4IiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iIzBhMGYwZSIvPgo8Y2lyY2xlIGN4PSIxNDYiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiNmZjNiM2IiLz48dGV4dCB4PSIxNTgiIHk9IjExNyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiPlJFQzwvdGV4dD4KPHRleHQgeD0iMjM4IiB5PSIxMTciIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjZTZmZmIwIj4wMDoxMjwvdGV4dD4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjE1IiByPSIzNCIgZmlsbD0iI2U4YzlhNiIvPjxwYXRoIGQ9Ik0xNTAgMzMwYzAtNTIgMjItODAgNTAtODBzNTAgMjggNTAgODB6IiBmaWxsPSIjYzhmZjNhIi8+PHBhdGggZD0iTTE2OCAyMDVjNC0yOCA2MC0zMCA2NCAwLTEyLTEwLTUyLTEwLTY0IDB6IiBmaWxsPSIjMWIxMjA5Ii8+CjxnIHN0cm9rZT0iI2M4ZmYzYSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOCI+PHBhdGggZD0iTTEzMiAxNDB2LTE0aDE0TTI2OCAxNDB2LTE0aC0xNE0xMzIgMzU0djE0aDE0TTI2OCAzNTR2MTRoLTE0Ii8+PC9nPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIzOTIiIHI9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjM5MiIgcj0iMTMiIGZpbGw9IiNmZjNiM2IiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzIgOTIpIHJvdGF0ZSg4KSI+PHJlY3Qgd2lkdGg9IjEwNCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjYzhmZjNhIi8+PHRleHQgeD0iNTIiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEwMTcwYSI+MSBSRUVMPC90ZXh0PjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjYgNDEwKSByb3RhdGUoLTYpIj48cmVjdCB3aWR0aD0iMTEyIiBoZWlnaHQ9IjQwIiByeD0iMjAiIGZpbGw9IiMwYTBmMGUiIHN0cm9rZT0iI2M4ZmYzYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTYiIHk9IjI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2M4ZmYzYSI+MSBIT1VSPC90ZXh0PjwvZz4KPHBhdGggZD0iTTcyIDEzMGw1IDExIDExIDUtMTEgNS01IDExLTUtMTEtMTEtNSAxMS01eiIgZmlsbD0iI2M4ZmYzYSIgb3BhY2l0eT0iLjkiLz4KPHBhdGggZD0iTTMyOCAzMzBsNCA4IDggNC04IDQtNCA4LTQtOC04LTQgOC00eiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjciLz4KPC9zdmc+Cg==" alt="Creator shooting a reel on a phone - Quick Shoot" loading="lazy"></div><div><div class="price">₹1,999 <small>+ GST</small></div><h3>Quick Shoot</h3><p>Up to 1 hour · 1 reel</p><ul class="checks"><li>1 edited reel</li><li>On-site delivery</li><li>Certified creator</li><li>iPhone shooting</li><li>Screavia watermark</li></ul><button class="btn btn-lime" onclick="openBooking('Quick Shoot')">Book Now</button></div></article>
+<article class="package"><div class="packimage alt"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUwIDAgMzAwIDUwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRhNmExOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMTAwNyIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzhmZjNhIiBzdG9wLW9wYWNpdHk9Ii41Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzhmZjNhIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InNjciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzZkOWEyNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFiMmEwYiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3QgeD0iLTIwMCIgeT0iMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMjAwIiBmaWxsPSJ1cmwoI2dsb3cpIi8+CjxnIG9wYWNpdHk9Ii4wOCIgc3Ryb2tlPSIjZmZmIj48cGF0aCBkPSJNMCAxMDBoNDAwTTAgMjAwaDQwME0wIDMwMGg0MDBNMCA0MDBoNDAwTTEwMCAwdjUwME0yMDAgMHY1MDBNMzAwIDB2NTAwIi8+PC9nPgo8Zz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNzAiIHI9IjkyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTAiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTcwIiByPSI5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhmZjNhIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTcwIiByPSI3MCIgZmlsbD0iI2ZmZmJlMCIgb3BhY2l0eT0iLjEyIi8+PC9nPgo8ZyBzdHJva2U9IiNlOWYyZDAiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjAwIDI2MnY3MCIvPjxwYXRoIGQ9Ik0yMDAgMzMybC03OCAxMjBNMjAwIDMzMmw3OCAxMjBNMjAwIDMzMnYxMjUiLz48L2c+CjxyZWN0IHg9IjE1MCIgeT0iMTA0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjE5NiIgcng9IjE2IiBmaWxsPSIjMGEwZjBlIiBzdHJva2U9IiNjOGZmM2EiIHN0cm9rZS13aWR0aD0iMyIvPgo8cmVjdCB4PSIxNTciIHk9IjExMSIgd2lkdGg9Ijg2IiBoZWlnaHQ9IjE4MiIgcng9IjExIiBmaWxsPSJ1cmwoI3NjcikiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTg1IiByPSIxOSIgZmlsbD0iI2U4YzlhNiIvPjxwYXRoIGQ9Ik0xNzAgMjU4YzAtMzQgMTItNTIgMzAtNTJzMzAgMTggMzAgNTJ6IiBmaWxsPSIjYzhmZjNhIi8+CjxjaXJjbGUgY3g9IjE3MiIgY3k9IjEyNyIgcj0iNCIgZmlsbD0iI2ZmM2IzYiIvPjx0ZXh0IHg9IjE4MSIgeT0iMTMxIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj5SRUM8L3RleHQ+CjxyZWN0IHg9IjE5MCIgeT0iMjk4IiB3aWR0aD0iMjAiIGhlaWdodD0iMjYiIHJ4PSI2IiBmaWxsPSIjMGEwZjBlIiBzdHJva2U9IiNjOGZmM2EiIHN0cm9rZS13aWR0aD0iMiIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OCAzMDApIHJvdGF0ZSgtOCkiPjxyZWN0IHdpZHRoPSI4NCIgaGVpZ2h0PSIxMzIiIHJ4PSIxMiIgZmlsbD0iIzBhMGYwZSIgc3Ryb2tlPSIjYzhmZjNhIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iNzIiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0idXJsKCNzY3IpIi8+PHBhdGggZD0iTTM0IDUybDI0IDE0LTI0IDE0eiIgZmlsbD0iI2ZmZiIvPjx0ZXh0IHg9IjQyIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYzhmZjNhIj5SRUVMIDE8L3RleHQ+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTggMzE2KSByb3RhdGUoOCkiPjxyZWN0IHdpZHRoPSI4NCIgaGVpZ2h0PSIxMzIiIHJ4PSIxMiIgZmlsbD0iIzBhMGYwZSIgc3Ryb2tlPSIjYzhmZjNhIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iNzIiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0idXJsKCNzY3IpIi8+PHBhdGggZD0iTTM0IDUybDI0IDE0LTI0IDE0eiIgZmlsbD0iI2ZmZiIvPjx0ZXh0IHg9IjQyIiB5PSIxMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYzhmZjNhIj5SRUVMIDI8L3RleHQ+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MiA0MCkgcm90YXRlKC02KSI+PHJlY3Qgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzOCIgcng9IjE5IiBmaWxsPSIjYzhmZjNhIi8+PHRleHQgeD0iNTIiIHk9IjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzEwMTcwYSI+MiBSRUVMUzwvdGV4dD48L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNiA0Nikgcm90YXRlKDYpIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjM4IiByeD0iMTkiIGZpbGw9IiMwYTBmMGUiIHN0cm9rZT0iI2M4ZmYzYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTAiIHk9IjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2M4ZmYzYSI+MyBIT1VSUzwvdGV4dD48L2c+Cjwvc3ZnPgo=" alt="Tripod, ring light and two finished reels - Half Day" loading="lazy"></div><div><div class="price">₹4,999 <small>+ GST</small></div><h3>Half Day</h3><p>Up to 3 hours · 2 reels</p><ul class="checks"><li>2 edited reels</li><li>On-site delivery</li><li>Certified creator</li><li>iPhone shooting</li><li>Screavia watermark</li></ul><button class="btn btn-lime" onclick="openBooking('Half Day')">Book Now</button></div></article>
+</div>
+<div style="text-align:center;margin-top:25px"><button class="btn btn-outline" onclick="openBooking('Business Shoot')">Business / Wedding / Custom packages</button></div>
+</section>
+<section class="section wrap" id="about">
+<div class="why"><div><div class="eyebrow">Why Screavia?</div><h2 style="font-size:2.4rem">More than just reels.<br><span class="lime">It's an experience.</span></h2><p class="lead">From birthdays to brand launches, we make your moments unforgettable.</p><a class="btn btn-lime" href="#services">Learn More</a></div>
+<div class="numbers"><div class="number"><strong>50+</strong><span>Reels Delivered</span></div><div class="number"><strong>10</strong><span>Creators Registered</span></div><div class="number long"><strong>Anantapur</strong><span>Now Serving</span></div><div class="number"><strong>10 min</strong><span>Reel Delivery</span></div></div></div>
+</section>
+<section class="section wrap">
+<div class="sectionhead"><div><div class="eyebrow">What our customers say</div><h2>Real people. <span class="lime">Real moments.</span></h2></div></div>
+<div class="testimonials">
+<div class="testimonial"><p>“Super easy to book and the reel was amazing! 🔥”</p><div class="person">Priya S.</div><div class="stars">★★★★★</div></div>
+<div class="testimonial"><p>“Professional creator, great experience!”</p><div class="person">Rahul V.</div><div class="stars">★★★★★</div></div>
+<div class="testimonial"><p>“Perfect for our wedding. Highly recommended!”</p><div class="person">Sneha R.</div><div class="stars">★★★★★</div></div>
+</div>
+</section>
+<section class="section partner" id="partner"><div class="wrap partnergrid">
+<div><div class="eyebrow">Become a partner</div><h2>Turn your creativity<br>into <span class="lime">earnings</span></h2><p class="lead">Join our creator community and start earning by shooting reels at events near you.</p><button class="btn btn-outline" onclick="openPartner()">Apply Now</button></div>
+<div><ul class="benefits"><li>Flexible work hours</li><li>Great earning opportunities</li><li>Work with top brands</li><li>Be part of a growing creator community</li><li>Creator training and support</li></ul></div>
+</div></section>
+<section class="section wrap" id="faq"><div class="faqgrid">
+<div><div class="eyebrow">Frequently asked questions</div><h2>Got questions?<br><span class="lime">We've got answers.</span></h2><a class="btn btn-outline" href="#contact">Contact Support</a></div>
+<div>
+<div class="faqitem"><button class="faqquestion">How do I book a creator? <span>＋</span></button><div class="faqanswer">Choose your package, enter the event details, location and preferred time, then submit your booking request. Our team will confirm availability.</div></div>
+<div class="faqitem"><button class="faqquestion">How much does it cost? <span>＋</span></button><div class="faqanswer">Quick Shoot starts at ₹1,999 + GST and Half Day at ₹4,999 + GST. Custom event and business packages are quoted based on requirements.</div></div>
+<div class="faqitem"><button class="faqquestion">How soon will I get my reel? <span>＋</span></button><div class="faqanswer">Our service is designed for rapid on-location editing and delivery, with the goal of delivering your reel in around 10 minutes.</div></div>
+<div class="faqitem"><button class="faqquestion">Can I choose my creator? <span>＋</span></button><div class="faqanswer">Creator selection depends on availability in your location and booking details. Add preferences in the request form.</div></div>
+<div class="faqitem"><button class="faqquestion">Which cities are supported? <span>＋</span></button><div class="faqanswer">Availability is expanding. Submit your location in the booking form and we'll confirm coverage.</div></div>
+</div></div></section>
+<section class="section wrap" id="app"><div class="businessbox" style="display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap"><div><div class="eyebrow">Screavia app</div><h2>Book. Track. <span class="lime">Download.</span></h2><p class="lead">Your content creator, just a few taps away.</p></div><div><button class="btn btn-outline" onclick="toastMsg('App download links will be added when Screavia apps launch.')">Google Play</button> <button class="btn btn-outline" onclick="toastMsg('App Store link will be added when Screavia app launches.')">App Store</button></div></div>
+</section>
+<section class="wrap" id="contact"><div class="offer"><div><div class="eyebrow" style="color:#151b09">First booking offer</div><h2>Get ₹500 OFF your first booking</h2><p style="margin-bottom:0">Capture your moments with Screavia.</p></div><button class="btn" onclick="openBooking()">Book Now</button></div></section>
+</main>
+<footer><div class="wrap"><div class="footerrow"><a class="brand" href="#home"><i class="mark"></i><span>Screavia</span></a><div class="footerlinks"><a href="#services">Services</a><a href="#partner">Become a Partner</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><div><a href="https://www.instagram.com/screavia?knvt=MWtjeXFxbjB5a3lxcQ==" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Instagram</a></div></div><div class="fine">© 2026 Screavia. All rights reserved. · Your Moments. Our Creators.</div></div></footer>
+
+<div class="modal" id="bookingModal"><div class="modalbox"><button class="close" onclick="closeModal('bookingModal')">×</button><h2>Book your <span class="lime">creator</span></h2><p style="color:#aaa">Tell us a little about your shoot. Submitting opens WhatsApp so you can send your request to our team for confirmation.</p><form id="bookingForm"><div class="formgrid">
+<div class="field"><label>Your name *</label><input name="name" required placeholder="Full name"></div><div class="field"><label>Phone *</label><input name="phone" required type="tel" pattern="[0-9+ ()-]{8,}" placeholder="Mobile number"></div>
+<div class="field"><label>Package *</label><select name="package" id="packageSelect" required><option>Quick Shoot</option><option>Half Day</option><option>Business Shoot</option><option>Wedding & Luxe</option><option>Custom</option></select></div><div class="field"><label>Shoot type</label><select name="type"><option>Personal</option><option>Business</option><option>Wedding</option><option>Event</option></select></div>
+<div class="field"><label>Date *</label><input name="date" type="date" required></div><div class="field"><label>Preferred time</label><input name="time" type="time"></div><div class="field full"><label>Location / city *</label><input name="location" required placeholder="Shoot address or city"></div><div class="field full"><label>Additional details</label><textarea name="details" placeholder="Event, content style, preferences, etc."></textarea></div>
+</div><button class="btn btn-lime" type="submit" style="width:100%">Confirm</button></form></div></div>
+
+<div class="modal" id="partnerModal"><div class="modalbox"><button class="close" onclick="closeModal('partnerModal')">×</button><h2>Become a <span class="lime">Screavia Creator</span></h2><p style="color:#aaa">Apply to join our creator community.</p><form id="partnerForm"><div class="field"><label>Full name *</label><input name="name" required></div><div class="field"><label>Phone *</label><input name="phone" required type="tel"></div><div class="field"><label>City *</label><input name="city" required></div><div class="field"><label>Instagram / portfolio link</label><input name="portfolio" type="url" placeholder="https://"></div><div class="field"><label>Device you shoot with</label><input name="device" placeholder="iPhone model"></div><div class="field"><label>Experience</label><textarea name="experience" placeholder="Tell us about your shooting and editing experience"></textarea></div><button class="btn btn-lime" style="width:100%">Confirm application</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+function openBooking(pkg){document.getElementById('bookingModal').classList.add('show');if(pkg)document.getElementById('packageSelect').value=pkg}
+function openPartner(){if(window.screaviaGo)window.screaviaGo('#/creator');else location.hash='#/creator'}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function toastMsg(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+const PX='https://videos.pexels.com/video-files/';
+/* Add or swap reels here. Local files go in a "reels" folder next to this HTML. Any reel that fails to load is skipped automatically. */
+const REELS=[
+{t:'Party moments',s:PX+'10433227/10433227-hd_1080_1920_30fps.mp4'},
+{t:'Lifestyle reels',s:PX+'7677003/7677003-hd_1080_1920_25fps.mp4'},
+{t:'Celebrations',s:PX+'6225225/6225225-hd_1080_1920_30fps.mp4'},
+{t:'Wedding highlights',s:'reels/reel-04.mp4'},{t:'Birthday bash',s:'reels/reel-05.mp4'},{t:'Brand launch',s:'reels/reel-06.mp4'},
+{t:'Cafe and food',s:'reels/reel-07.mp4'},{t:'Fashion shoot',s:'reels/reel-08.mp4'},{t:'Festival vibes',s:'reels/reel-09.mp4'},
+{t:'Engagement',s:'reels/reel-10.mp4'},{t:'Store opening',s:'reels/reel-11.mp4'},{t:'College fest',s:'reels/reel-12.mp4'},
+{t:'Baby shower',s:'reels/reel-13.mp4'},{t:'Travel story',s:'reels/reel-14.mp4'},{t:'Haldi and sangeet',s:'reels/reel-15.mp4'}];
+(function(){const track=document.getElementById('reelTrack'),title=document.getElementById('reelTitle'),bar=document.getElementById('reelBar');let i=0,slides=[];
+REELS.forEach(r=>{const d=document.createElement('div');d.className='reel-slide';const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';d.appendChild(v);track.appendChild(d);const o={r,d,v};
+v.addEventListener('error',()=>{const k=slides.indexOf(o);if(k<0)return;slides.splice(k,1);d.remove();if(!slides.length)return;if(k<=i&&i>0)i--;show(i,true)});slides.push(o)});
+function load(k){const o=slides[(k+slides.length)%slides.length];if(o&&!o.v.getAttribute('src')){o.v.src=o.r.s;o.v.preload='auto'}}
+function show(n,instant){if(!slides.length)return;const wrap=n>=slides.length;i=(n+slides.length)%slides.length;load(i);load(i+1);track.style.transition=(instant||wrap)?'none':'';track.style.transform='translateY(-'+i*100+'%)';
+slides[i].v.play().catch(()=>{});slides.forEach((o,k)=>{if(k!==i)setTimeout(()=>{if(slides[i]!==o)o.v.pause()},850)});title.textContent=slides[i].r.t;bar.style.width=((i+1)/slides.length*100)+'%'}
+show(0,true);setInterval(()=>show(i+1),3500)})();
+document.querySelectorAll('.faqquestion').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+const WA_NUMBER='919491219300';
+function sendWhatsApp(text){const url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);const w=window.open(url,'_blank');if(!w)window.location.href=url}
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));let arr=JSON.parse(localStorage.getItem('screavia_booking_requests')||'[]');arr.push({...data,submittedAt:new Date().toISOString(),status:'Sent via WhatsApp'});localStorage.setItem('screavia_booking_requests',JSON.stringify(arr));
+const msg='*New Booking Request - Screavia*\n\n'+'Name: '+data.name+'\n'+'Phone: '+data.phone+'\n'+'Package: '+data.package+'\n'+'Shoot type: '+(data.type||'-')+'\n'+'Date: '+data.date+'\n'+'Preferred time: '+(data.time||'-')+'\n'+'Location: '+data.location+'\n'+'Details: '+(data.details||'-');
+sendWhatsApp(msg);closeModal('bookingModal');e.target.reset();toastMsg('Opening WhatsApp to confirm your booking...')});
+document.getElementById('partnerForm').addEventListener('submit',e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));let arr=JSON.parse(localStorage.getItem('screavia_creator_applications')||'[]');arr.push({...data,submittedAt:new Date().toISOString(),status:'Sent via WhatsApp'});localStorage.setItem('screavia_creator_applications',JSON.stringify(arr));
+const msg='*New Creator Application - Screavia*\n\n'+'Name: '+data.name+'\n'+'Phone: '+data.phone+'\n'+'City: '+data.city+'\n'+'Instagram/Portfolio: '+(data.portfolio||'-')+'\n'+'Device: '+(data.device||'-')+'\n'+'Experience: '+(data.experience||'-');
+sendWhatsApp(msg);closeModal('partnerModal');e.target.reset();toastMsg('Opening WhatsApp to send your application...')});
+</script>
+<script type="text/plain" id="css-creator">
+ :host{--bg:#050706;--panel:#0d110e;--panel2:#111712;--lime:#b9ff32;--white:#f5f7f2;--muted:#929b91;--line:#252d26;--red:#ff6969;--font:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}:host{display:block;margin:0;background:radial-gradient(ellipse at 50% -20%,#1a2814 0,transparent 42%),var(--bg);color:var(--white);font-family:var(--font);min-height:100vh}.topbar{height:72px;max-width:1180px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font:700 23px var(--display);letter-spacing:-1.2px;color:var(--white);text-decoration:none}.brand span,.hero h1 span,.admin-shell h1 span{color:var(--lime)}.admin-link{color:#c3c9c1;text-decoration:none;font-size:13px}.admin-link span{color:var(--lime)}.shell{max-width:920px;margin:auto;padding:58px 22px 30px}.hero{max-width:690px;margin:0 auto 40px;text-align:center}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:#d1d8ce}.eyebrow i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-right:7px;box-shadow:0 0 14px #b9ff32}.lime-text{color:var(--lime)!important}.hero h1,.admin-shell h1{font:700 clamp(42px,8vw,68px)/.98 var(--display);letter-spacing:-3px;margin:20px 0}.hero p{max-width:570px;margin:0 auto;color:var(--muted);line-height:1.7;font-size:15px}.hero-meta{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:24px;color:#7f897d;font-size:9px;letter-spacing:1.3px}.application-card,.status-card{background:linear-gradient(145deg,#101611,#0a0e0b);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px);box-shadow:0 22px 70px #0008}.card-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.card-heading h2,.status-card h2{font:600 clamp(25px,5vw,34px) var(--display);letter-spacing:-1px;margin:9px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.step-count{font:600 17px var(--display);white-space:nowrap}.step-count b{color:var(--lime);font-size:25px}.step-count span{color:#70796f}.progress-track{height:4px;background:#293129;border-radius:10px;margin-top:28px;overflow:hidden}.progress-track div{height:100%;width:11.11%;background:var(--lime);transition:width .35s ease;box-shadow:0 0 12px #b9ff3266}.step-labels{display:flex;justify-content:space-between;color:#8b9589;font-size:11px;margin:10px 0 34px}.form-step{display:none;animation:rise .3s ease}.form-step.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.section-kicker{font-size:10px;letter-spacing:1.8px;color:var(--lime);font-weight:700}.form-step h3{font:600 25px var(--display);margin:10px 0 24px;letter-spacing:-.7px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field-grid label,.admin-login label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#d5dbd2}.field-grid .full{grid-column:1/-1}input,select,textarea{width:100%;background:#080c09;border:1px solid #2b352c;color:var(--white);border-radius:10px;padding:13px 14px;font:13px var(--font);outline:none;transition:border .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px #b9ff3214}input::placeholder,textarea::placeholder{color:#586257}select{appearance:auto}textarea{resize:vertical;min-height:80px}.hint{font-size:11px;color:#788276;line-height:1.6;margin-top:15px}fieldset{border:0;padding:0;margin:0 0 22px}legend{font-size:12px;color:#d5dbd2;margin-bottom:13px}.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;align-items:center;gap:9px;background:#0a0f0b;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:12px;color:#cbd2c8}.check input{width:16px;height:16px;accent-color:var(--lime)}.upload-box{min-height:190px;border:1px dashed #526047;border-radius:14px;background:#0a100b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center;padding:22px}.upload-box input{display:none}.upload-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#b9ff321a;color:var(--lime);font-size:25px}.upload-box b{font-size:14px}.upload-box small{font-size:11px;color:var(--muted)}.size-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.size-grid label input{position:absolute;opacity:0;pointer-events:none}.size-grid span{display:grid;place-items:center;height:58px;border:1px solid var(--line);background:#080c09;border-radius:10px;font:600 15px var(--display);cursor:pointer}.size-grid input:checked+span{border-color:var(--lime);background:#b9ff3218;color:var(--lime)}.membership-summary{border:1px solid #40512d;background:linear-gradient(120deg,#182313,#0b100c);border-radius:14px;padding:20px;margin-bottom:20px}.membership-summary>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.membership-summary>div span{font-size:10px;letter-spacing:1.2px;color:var(--lime);font-weight:700}.membership-summary strong{font:700 26px var(--display)}.membership-summary ul{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-left:18px;color:#c6d0c0;font-size:12px}.membership-summary li::marker{color:var(--lime)}.membership-summary small{display:block;color:#8e9a87;font-size:10px;line-height:1.6;margin-top:13px}.terms{align-items:flex-start;margin:13px 0;background:transparent;border:0;padding:0;line-height:1.6}.terms input{flex:0 0 16px;margin-top:2px}.form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}.btn{border:0;border-radius:10px;padding:13px 18px;font:700 12px var(--font);cursor:pointer;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.btn-primary{background:var(--lime);color:#10150b}.btn-quiet{background:#171e18;color:#d6ddd3;border:1px solid #303a30}.hidden{display:none!important}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:12px}.status-card{margin-top:25px}.status-pill{display:inline-flex;padding:7px 10px;border-radius:30px;background:#b9ff3218;color:var(--lime);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.status-box{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#090e0a}.status-box p{font-size:13px;color:#b7c0b3;line-height:1.7}footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:28px 4px;color:#667064;font-size:9px;letter-spacing:1px}footer a{color:#aab5a5;text-decoration:none}.admin-shell{max-width:1100px;margin:auto;padding:55px 22px}.admin-login{max-width:430px;margin:50px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}.admin-login h1{font-size:42px;margin:14px 0}.admin-login form{display:grid;gap:17px;margin-top:25px}.admin-login .btn{margin-top:5px}.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.dashboard-head h1{font-size:48px;margin:10px 0}.filter-row{display:flex;gap:10px;margin:25px 0}.filter-row select{max-width:240px}.application-list{display:grid;gap:10px}.application-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px;cursor:pointer}.application-row:hover{border-color:#62764b}.application-row strong{display:block;font-size:14px}.application-row small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.application-row .right{text-align:right}.detail-panel{margin-top:20px;padding:24px;background:#0d130e;border:1px solid #394631;border-radius:16px}.detail-panel h2{font:600 25px var(--display)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}.detail-item{padding:12px;background:#080d09;border-radius:9px;min-width:0}.detail-item small{display:block;color:#7e897a;font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.detail-item div{font-size:12px;overflow-wrap:anywhere}.detail-item a{color:var(--lime)}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.detail-actions .btn{padding:11px 13px}.detail-panel textarea{margin-top:10px}.danger{background:#3a1717;color:#ffb0b0;border:1px solid #633333}.photo-preview{width:84px;height:84px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}@media(max-width:620px){.shell{padding:35px 14px 20px}.topbar{padding:0 16px;height:62px}.hero{margin-bottom:28px}.hero h1{letter-spacing:-2px}.hero-meta{gap:10px}.application-card{border-radius:16px;padding:20px 16px}.field-grid{grid-template-columns:1fr;gap:14px}.field-grid .full{grid-column:auto}.check-grid{grid-template-columns:1fr}.membership-summary ul{grid-template-columns:1fr}.step-labels{margin-bottom:27px}.form-actions .btn{flex:1}.admin-shell{padding:30px 14px}.admin-login{padding:22px}.dashboard-head{align-items:flex-start}.dashboard-head h1{font-size:38px}.application-row{align-items:flex-start}.detail-grid{grid-template-columns:1fr}.filter-row select{flex:1;min-width:0}}
+
+  </script>
+<script type="text/plain" id="html-creator"><header class="topbar">
+    <a class="brand" href="./index.html">SCREAVIA<span>.</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><i></i> CREATOR PARTNER NETWORK</div>
+      <h1>Your moments.<br><span>Our creativity.</span></h1>
+      <p>Join a growing network of local creators, filmmakers and visual storytellers. Apply to become a SCREAVIA Creator Partner.</p>
+      <div class="hero-meta"><span>ANANTAPUR · ANDHRA PRADESH</span><span>FOUNDING PARTNER MEMBERSHIP · ₹1,499</span></div>
+    </section>
+
+    <section class="application-card" id="applicationCard">
+      <div class="card-heading">
+        <div>
+          <div class="eyebrow lime-text">CREATOR APPLICATION</div>
+          <h2>Let's create something.</h2>
+          <p class="muted">Complete your application. There is no payment at this stage.</p>
+        </div>
+        <div class="step-count"><b id="stepNumber">01</b><span>/ 09</span></div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="step-labels"><span id="stepTitle">Personal details</span><span id="stepPercent">11% complete</span></div>
+
+      <form id="creatorForm" novalidate>
+        <section class="form-step active" data-title="Personal details">
+          <div class="section-kicker">01 — ABOUT YOU</div>
+          <h3>First, introduce yourself.</h3>
+          <div class="field-grid">
+            <label>Full name <input name="fullName" autocomplete="name" required maxlength="90" placeholder="Your full name"></label>
+            <label>Mobile number <input name="phone" type="tel" inputmode="tel" required pattern="[+]?[0-9 ()-]{10,18}" placeholder="+91 9XXXXXXXXX"></label>
+            <label>Email address <input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>Create password <input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></label>
+          </div>
+          <p class="hint">Your email and password create your secure creator login. Never share your password.</p>
+        </section>
+
+        <section class="form-step" data-title="Location details">
+          <div class="section-kicker">02 — YOUR LOCATION</div><h3>Where are you based?</h3>
+          <div class="field-grid">
+            <label>City / Town <input name="city" required placeholder="e.g. Anantapur"></label>
+            <label>District <input name="district" required value="Anantapur"></label>
+            <label>State <input name="state" required value="Andhra Pradesh"></label>
+            <label>PIN code <input name="pincode" inputmode="numeric" pattern="[0-9]{6}" required placeholder="6-digit PIN code"></label>
+            <label class="full">Local area / locality <input name="locality" placeholder="Area, mandal or nearby landmark"></label>
+          </div>
+        </section>
+
+        <section class="form-step" data-title="Creator category">
+          <div class="section-kicker">03 — YOUR CRAFT</div><h3>What kind of creator are you?</h3>
+          <div class="field-grid">
+            <label>Primary category
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option>Instant reel creator</option><option>Wedding & event videographer</option>
+                <option>Mobile filmmaker</option><option>One-day shoot creator</option>
+                <option>Instagram content creator</option><option>Photographer</option>
+                <option>Video editor</option><option>Other</option>
+              </select>
+            </label>
+            <label>Specialization
+              <select name="specialization" required>
+                <option value="">Choose specialization</option>
+                <option>Wedding / engagement</option><option>Birthday / baby shoot</option>
+                <option>Bike / car delivery</option><option>Travel / lifestyle</option>
+                <option>Business / brand reels</option><option>Events / celebrations</option>
+                <option>Product / food</option><option>Multiple / other</option>
+              </select>
+            </label>
+            <label class="full">Other skills / specializations <textarea name="otherSkills" rows="3" placeholder="Tell us about any other creative skills"></textarea></label>
+          </div>
+        </section>
+
+        <section class="form-step" data-title="Social & portfolio">
+          <div class="section-kicker">04 — YOUR WORK</div><h3>Show us what you create.</h3>
+          <div class="field-grid">
+            <label>Instagram username <input name="instagram" placeholder="@yourhandle"></label>
+            <label>Instagram profile URL <input name="instagramUrl" type="url" placeholder="https://instagram.com/yourhandle"></label>
+            <label class="full">Portfolio / Google Drive / YouTube link <input name="portfolioUrl" type="url" placeholder="https://..."></label>
+            <label class="full">Best work links (one per line) <textarea name="workLinks" rows="3" placeholder="Paste links to 2–5 examples of your work"></textarea></label>
+          </div>
+        </section>
+
+        <section class="form-step" data-title="Experience & equipment">
+          <div class="section-kicker">05 — YOUR SETUP</div><h3>Tell us about your experience.</h3>
+          <div class="field-grid">
+            <label>Experience
+              <select name="experience" required><option value="">Select experience</option><option>Beginner / learning</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>5+ years</option></select>
+            </label>
+            <label>Primary device / camera <input name="primaryEquipment" required placeholder="e.g. iPhone, Android, Sony camera"></label>
+            <label class="full">Other equipment <textarea name="equipment" rows="3" placeholder="Gimbal, mic, lights, drone (if licensed), editing setup..."></textarea></label>
+          </div>
+        </section>
+
+        <section class="form-step" data-title="Services & availability">
+          <div class="section-kicker">06 — YOUR SERVICES</div><h3>What projects can you take?</h3>
+          <fieldset><legend>Services you offer (select all that apply)</legend>
+            <div class="check-grid">
+              <label class="check"><input type="checkbox" name="services" value="Instant reels"> Instant reels</label>
+              <label class="check"><input type="checkbox" name="services" value="Full-day shoots"> Full-day shoots</label>
+              <label class="check"><input type="checkbox" name="services" value="Wedding / events"> Wedding / events</label>
+              <label class="check"><input type="checkbox" name="services" value="Photography"> Photography</label>
+              <label class="check"><input type="checkbox" name="services" value="Editing"> Editing</label>
+              <label class="check"><input type="checkbox" name="services" value="Brand content"> Brand content</label>
+            </div>
+          </fieldset>
+          <div class="field-grid">
+            <label>Availability
+              <select name="availability" required><option value="">Select availability</option><option>Weekdays</option><option>Weekends</option><option>Both weekdays & weekends</option><option>Flexible / on request</option></select>
+            </label>
+            <label>Travel range
+              <select name="travelRange" required><option value="">Select range</option><option>Within my town</option><option>Within 25 km</option><option>Within 50 km</option><option>Across Anantapur district</option><option>Across Andhra Pradesh</option></select>
+            </label>
+            <label class="full">Typical starting price (₹) <input name="startingPrice" type="number" min="0" max="1000000" placeholder="Optional — enter 0 if you prefer to discuss"></label>
+          </div>
+        </section>
+
+        <section class="form-step" data-title="Profile photo">
+          <div class="section-kicker">07 — YOUR PROFILE</div><h3>Add a profile photo.</h3>
+          <label class="upload-box"><input id="profilePhoto" name="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp" required><span class="upload-icon">↑</span><b>Choose your profile photo</b><small>JPG, PNG or WEBP · Maximum 5 MB</small><span id="fileName" class="lime-text">No file selected</span></label>
+          <p class="hint">Use a clear photo of yourself. It will be reviewed before appearing on your public creator profile.</p>
+        </section>
+
+        <section class="form-step" data-title="Hoodie size">
+          <div class="section-kicker">08 — CREATOR KIT</div><h3>Choose your hoodie size.</h3>
+          <p class="muted">The black SCREAVIA hoodie is included in the ₹1,499 Founding Creator Partner membership, after approval and verified payment.</p>
+          <div class="size-grid">
+            <label><input type="radio" name="hoodieSize" value="S" required><span>S</span></label>
+            <label><input type="radio" name="hoodieSize" value="M"><span>M</span></label>
+            <label><input type="radio" name="hoodieSize" value="L"><span>L</span></label>
+            <label><input type="radio" name="hoodieSize" value="XL"><span>XL</span></label>
+            <label><input type="radio" name="hoodieSize" value="XXL"><span>XXL</span></label>
+          </div>
+          <p class="hint">Please check your size carefully. Final availability is confirmed during fulfilment.</p>
+        </section>
+
+        <section class="form-step" data-title="Terms & submission">
+          <div class="section-kicker">09 — FINAL STEP</div><h3>Review and submit.</h3>
+          <div class="membership-summary">
+            <div><span>FOUNDING CREATOR PARTNER</span><strong>₹1,499</strong></div>
+            <ul><li>SCREAVIA black hoodie</li><li>Personalized creator ID card</li><li>Collaboration letter</li><li>Verified creator profile</li><li>12-month membership</li></ul>
+            <small>Payment is requested only if your application is approved. Submitting this application does not activate membership or guarantee bookings.</small>
+          </div>
+          <label class="check terms"><input type="checkbox" name="terms" required><span>I confirm that the information and portfolio links provided are accurate, I have permission to share the uploaded content, and I agree to SCREAVIA reviewing my application and contacting me about it.</span></label>
+          <label class="check terms"><input type="checkbox" name="guidelines" required><span>I understand that creator membership is subject to approval and successful payment verification, and that customer projects are not guaranteed.</span></label>
+          <p class="hint">By submitting, you create a SCREAVIA creator login. Do not upload sensitive identity documents at this stage.</p>
+        </section>
+
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-quiet" id="prevBtn" disabled>Back</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Continue <span>→</span></button>
+          <button type="submit" class="btn btn-primary hidden" id="submitBtn">Submit application <span>↗</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="status-card hidden" id="statusCard">
+      <div class="eyebrow lime-text">CREATOR ACCOUNT</div><h2>Your application</h2>
+      <p class="muted" id="statusEmail"></p><div id="statusContent"></div>
+      <button class="btn btn-quiet" id="signOutBtn">Sign out</button>
+    </section>
+    <footer><span>© SCREAVIA</span><span>CREATED FOR THE CREATORS.</span><a href="./admin.html">Admin sign in</a></footer>
+  </main></script>
+<script type="text/plain" id="js-creator">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
+
+// Add your Firebase Web App configuration below before accepting live applications.
+const firebaseConfig = window.SCREAVIA_FIREBASE_CONFIG;
+
+
+let app=null, auth=null, db=null, storage=null, firebaseReady=false;
+try {
+  if (firebaseConfig.apiKey !== "YOUR_FIREBASE_WEB_API_KEY" &&
+      firebaseConfig.projectId !== "YOUR_PROJECT_ID") {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app); db = getFirestore(app); storage = getStorage(app);
+    firebaseReady = true;
+  }
+} catch (initError) { console.error("Firebase initialization:", initError); }
+const form = __R.querySelector("#creatorForm"), steps = [...__R.querySelectorAll(".form-step")];
+const prev = __R.querySelector("#prevBtn"), next = __R.querySelector("#nextBtn"), submit = __R.querySelector("#submitBtn");
+const errorBox = __R.querySelector("#formError"), progress = __R.querySelector("#progressBar");
+let current = 0, currentUser = null;
+
+const value = name => (new FormData(form).get(name) || "").toString().trim();
+const selected = name => [...form.querySelectorAll(`[name="${name}"]:checked`)].map(x => x.value);
+function showStep(index) {
+  current = index; steps.forEach((s,i)=>s.classList.toggle("active",i===index));
+  __R.querySelector("#stepNumber").textContent = String(index+1).padStart(2,"0");
+  __R.querySelector("#stepTitle").textContent = steps[index].dataset.title;
+  __R.querySelector("#stepPercent").textContent = `${Math.round((index+1)/steps.length*100)}% complete`;
+  progress.style.width = `${(index+1)/steps.length*100}%`;
+  prev.disabled = index===0; next.classList.toggle("hidden",index===steps.length-1); submit.classList.toggle("hidden",index!==steps.length-1);
+  errorBox.textContent = "";
+  __PAGE.scrollTo({top:__R.querySelector(".application-card").offsetTop-15,behavior:"smooth"});
+}
+function validateStep() {
+  const fields = [...steps[current].querySelectorAll("input,select,textarea")].filter(el=>el.type!=="checkbox" || el.required);
+  for (const el of fields) {
+    if (el.type==="radio") {
+      const group = form.querySelectorAll(`[name="${el.name}"]`);
+      if (![...group].some(x=>x.checked)) { errorBox.textContent="Please select your hoodie size."; return false; }
+    } else if (!el.checkValidity()) { el.reportValidity(); return false; }
+  }
+  if(current===5 && selected("services").length===0){errorBox.textContent="Please select at least one service.";return false;}
+  if(current===8 && (!form.elements.terms.checked || !form.elements.guidelines.checked)){errorBox.textContent="Please accept both declarations to continue.";return false;}
+  return true;
+}
+next.addEventListener("click",()=>{if(validateStep())showStep(Math.min(current+1,steps.length-1));});
+prev.addEventListener("click",()=>showStep(Math.max(current-1,0)));
+__R.querySelector("#profilePhoto").addEventListener("change",e=>{__R.querySelector("#fileName").textContent=e.target.files[0]?.name||"No file selected";});
+form.addEventListener("submit",async e=>{
+  e.preventDefault(); if(!validateStep())return;
+  if (!firebaseReady) {
+    errorBox.textContent = "Website preview is ready. To receive real applications, add your Firebase Web App configuration inside this HTML file and deploy your Firebase rules.";
+    return;
+  }
+  const photo=form.elements.profilePhoto.files[0];
+  if(!photo || photo.size>5*1024*1024 || !["image/jpeg","image/png","image/webp"].includes(photo.type)){errorBox.textContent="Choose a JPG, PNG or WEBP profile photo under 5 MB.";return;}
+  submit.disabled=true;submit.textContent="Submitting securely…";errorBox.textContent="";
+  try{
+    // Reuse the authenticated session if a previous attempt created the account
+    // but failed during upload/save. Otherwise create the account now.
+    if (!currentUser) {
+      const credential=await createUserWithEmailAndPassword(auth,value("email"),value("password"));
+      currentUser=credential.user;
+    }
+    const existing=await getDoc(doc(db,"applications",currentUser.uid));
+    if(existing.exists()) throw new Error("An application already exists for this account. Sign in to view its status.");
+    const photoRef=ref(storage,`creator-uploads/${currentUser.uid}/profile-${Date.now()}`);
+    await uploadBytes(photoRef,photo,{contentType:photo.type});
+    const photoURL=await getDownloadURL(photoRef);
+    const payload={
+      uid:currentUser.uid, fullName:value("fullName"), phone:value("phone"), email:value("email").toLowerCase(),
+      location:{city:value("city"),district:value("district"),state:value("state"),pincode:value("pincode"),locality:value("locality")},
+      category:value("category"),specialization:value("specialization"),otherSkills:value("otherSkills"),
+      social:{instagram:value("instagram"),instagramUrl:value("instagramUrl"),portfolioUrl:value("portfolioUrl"),workLinks:value("workLinks").split("\n").map(x=>x.trim()).filter(Boolean)},
+      experience:value("experience"),equipment:{primary:value("primaryEquipment"),other:value("equipment")},
+      services:selected("services"),availability:value("availability"),travelRange:value("travelRange"),
+      startingPrice:value("startingPrice")?Number(value("startingPrice")):null,
+      profilePhotoPath:photoRef.fullPath, profilePhotoURL:photoURL, hoodieSize:value("hoodieSize"),
+      status:"pending", membershipStatus:"not_started", paymentStatus:"not_requested",
+      termsAccepted:true, guidelinesAccepted:true, createdAt:serverTimestamp(), updatedAt:serverTimestamp()
+    };
+    await setDoc(doc(db,"applications",currentUser.uid),payload);
+    form.classList.add("hidden");__R.querySelector(".card-heading").classList.add("hidden");
+    __R.querySelector(".progress-track").classList.add("hidden");__R.querySelector(".step-labels").classList.add("hidden");
+    __R.querySelector("#applicationCard").classList.add("hidden");
+    showStatus(payload);
+  }catch(err){
+    console.error(err); errorBox.textContent=humanError(err);
+    if(currentUser && err.code!=="auth/email-already-in-use"){ /* account may exist; user can sign in to view status */ }
+  }finally{submit.disabled=false;submit.innerHTML='Submit application <span>↗</span>';}
+});
+function humanError(err){const map={"auth/email-already-in-use":"An account already exists with this email. Sign in to check your application.","auth/weak-password":"Use a password with at least 8 characters.","auth/invalid-email":"Please enter a valid email address.","storage/unauthorized":"Photo upload was blocked by Storage rules. Check Firebase setup.","permission-denied":"Your application could not be saved because Firestore rules rejected it. Check deployment and sign-in."};return map[err.code]||err.message||"Something went wrong. Please try again.";}
+function showStatus(data){
+  const card=__R.querySelector("#statusCard");card.classList.remove("hidden");
+  __R.querySelector("#statusEmail").textContent=data.email||currentUser?.email||"";
+  __R.querySelector("#statusContent").innerHTML=`<div class="status-box"><span class="status-pill">${escapeHtml(data.status||"pending")}</span><p>Your application has been submitted. SCREAVIA will review your details and contact you using the information provided. <b>No payment has been requested.</b></p><p>Membership payment, creator ID and official documents are available only after approval and admin verification.</p></div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+if (firebaseReady) onAuthStateChanged(auth,async user=>{
+  if(!user)return;
+  currentUser=user;
+  try{const snap=await getDoc(doc(db,"applications",user.uid));if(snap.exists()){__R.querySelector("#applicationCard").classList.add("hidden");showStatus(snap.data());}}
+  catch(e){console.warn("Could not load application status",e);}
+});
+__R.querySelector("#signOutBtn").addEventListener("click",()=>firebaseReady ? signOut(auth).then(()=>location.reload()) : location.reload());
+
+  </script>
+<script type="text/plain" id="css-admin">
+ :host{--bg:#050706;--panel:#0d110e;--panel2:#111712;--lime:#b9ff32;--white:#f5f7f2;--muted:#929b91;--line:#252d26;--red:#ff6969;--font:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}:host{display:block;margin:0;background:radial-gradient(ellipse at 50% -20%,#1a2814 0,transparent 42%),var(--bg);color:var(--white);font-family:var(--font);min-height:100vh}.topbar{height:72px;max-width:1180px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font:700 23px var(--display);letter-spacing:-1.2px;color:var(--white);text-decoration:none}.brand span,.hero h1 span,.admin-shell h1 span{color:var(--lime)}.admin-link{color:#c3c9c1;text-decoration:none;font-size:13px}.admin-link span{color:var(--lime)}.shell{max-width:920px;margin:auto;padding:58px 22px 30px}.hero{max-width:690px;margin:0 auto 40px;text-align:center}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:#d1d8ce}.eyebrow i{display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-right:7px;box-shadow:0 0 14px #b9ff32}.lime-text{color:var(--lime)!important}.hero h1,.admin-shell h1{font:700 clamp(42px,8vw,68px)/.98 var(--display);letter-spacing:-3px;margin:20px 0}.hero p{max-width:570px;margin:0 auto;color:var(--muted);line-height:1.7;font-size:15px}.hero-meta{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:24px;color:#7f897d;font-size:9px;letter-spacing:1.3px}.application-card,.status-card{background:linear-gradient(145deg,#101611,#0a0e0b);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px);box-shadow:0 22px 70px #0008}.card-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.card-heading h2,.status-card h2{font:600 clamp(25px,5vw,34px) var(--display);letter-spacing:-1px;margin:9px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.step-count{font:600 17px var(--display);white-space:nowrap}.step-count b{color:var(--lime);font-size:25px}.step-count span{color:#70796f}.progress-track{height:4px;background:#293129;border-radius:10px;margin-top:28px;overflow:hidden}.progress-track div{height:100%;width:11.11%;background:var(--lime);transition:width .35s ease;box-shadow:0 0 12px #b9ff3266}.step-labels{display:flex;justify-content:space-between;color:#8b9589;font-size:11px;margin:10px 0 34px}.form-step{display:none;animation:rise .3s ease}.form-step.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.section-kicker{font-size:10px;letter-spacing:1.8px;color:var(--lime);font-weight:700}.form-step h3{font:600 25px var(--display);margin:10px 0 24px;letter-spacing:-.7px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field-grid label,.admin-login label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#d5dbd2}.field-grid .full{grid-column:1/-1}input,select,textarea{width:100%;background:#080c09;border:1px solid #2b352c;color:var(--white);border-radius:10px;padding:13px 14px;font:13px var(--font);outline:none;transition:border .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px #b9ff3214}input::placeholder,textarea::placeholder{color:#586257}select{appearance:auto}textarea{resize:vertical;min-height:80px}.hint{font-size:11px;color:#788276;line-height:1.6;margin-top:15px}fieldset{border:0;padding:0;margin:0 0 22px}legend{font-size:12px;color:#d5dbd2;margin-bottom:13px}.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;align-items:center;gap:9px;background:#0a0f0b;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:12px;color:#cbd2c8}.check input{width:16px;height:16px;accent-color:var(--lime)}.upload-box{min-height:190px;border:1px dashed #526047;border-radius:14px;background:#0a100b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center;padding:22px}.upload-box input{display:none}.upload-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#b9ff321a;color:var(--lime);font-size:25px}.upload-box b{font-size:14px}.upload-box small{font-size:11px;color:var(--muted)}.size-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.size-grid label input{position:absolute;opacity:0;pointer-events:none}.size-grid span{display:grid;place-items:center;height:58px;border:1px solid var(--line);background:#080c09;border-radius:10px;font:600 15px var(--display);cursor:pointer}.size-grid input:checked+span{border-color:var(--lime);background:#b9ff3218;color:var(--lime)}.membership-summary{border:1px solid #40512d;background:linear-gradient(120deg,#182313,#0b100c);border-radius:14px;padding:20px;margin-bottom:20px}.membership-summary>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.membership-summary>div span{font-size:10px;letter-spacing:1.2px;color:var(--lime);font-weight:700}.membership-summary strong{font:700 26px var(--display)}.membership-summary ul{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-left:18px;color:#c6d0c0;font-size:12px}.membership-summary li::marker{color:var(--lime)}.membership-summary small{display:block;color:#8e9a87;font-size:10px;line-height:1.6;margin-top:13px}.terms{align-items:flex-start;margin:13px 0;background:transparent;border:0;padding:0;line-height:1.6}.terms input{flex:0 0 16px;margin-top:2px}.form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}.btn{border:0;border-radius:10px;padding:13px 18px;font:700 12px var(--font);cursor:pointer;transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.btn-primary{background:var(--lime);color:#10150b}.btn-quiet{background:#171e18;color:#d6ddd3;border:1px solid #303a30}.hidden{display:none!important}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:12px}.status-card{margin-top:25px}.status-pill{display:inline-flex;padding:7px 10px;border-radius:30px;background:#b9ff3218;color:var(--lime);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.status-box{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#090e0a}.status-box p{font-size:13px;color:#b7c0b3;line-height:1.7}footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:28px 4px;color:#667064;font-size:9px;letter-spacing:1px}footer a{color:#aab5a5;text-decoration:none}.admin-shell{max-width:1100px;margin:auto;padding:55px 22px}.admin-login{max-width:430px;margin:50px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}.admin-login h1{font-size:42px;margin:14px 0}.admin-login form{display:grid;gap:17px;margin-top:25px}.admin-login .btn{margin-top:5px}.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.dashboard-head h1{font-size:48px;margin:10px 0}.filter-row{display:flex;gap:10px;margin:25px 0}.filter-row select{max-width:240px}.application-list{display:grid;gap:10px}.application-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px;cursor:pointer}.application-row:hover{border-color:#62764b}.application-row strong{display:block;font-size:14px}.application-row small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.application-row .right{text-align:right}.detail-panel{margin-top:20px;padding:24px;background:#0d130e;border:1px solid #394631;border-radius:16px}.detail-panel h2{font:600 25px var(--display)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}.detail-item{padding:12px;background:#080d09;border-radius:9px;min-width:0}.detail-item small{display:block;color:#7e897a;font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.detail-item div{font-size:12px;overflow-wrap:anywhere}.detail-item a{color:var(--lime)}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.detail-actions .btn{padding:11px 13px}.detail-panel textarea{margin-top:10px}.danger{background:#3a1717;color:#ffb0b0;border:1px solid #633333}.photo-preview{width:84px;height:84px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}@media(max-width:620px){.shell{padding:35px 14px 20px}.topbar{padding:0 16px;height:62px}.hero{margin-bottom:28px}.hero h1{letter-spacing:-2px}.hero-meta{gap:10px}.application-card{border-radius:16px;padding:20px 16px}.field-grid{grid-template-columns:1fr;gap:14px}.field-grid .full{grid-column:auto}.check-grid{grid-template-columns:1fr}.membership-summary ul{grid-template-columns:1fr}.step-labels{margin-bottom:27px}.form-actions .btn{flex:1}.admin-shell{padding:30px 14px}.admin-login{padding:22px}.dashboard-head{align-items:flex-start}.dashboard-head h1{font-size:38px}.application-row{align-items:flex-start}.detail-grid{grid-template-columns:1fr}.filter-row select{flex:1;min-width:0}}
+
+  
+    .admin-shell{max-width:1180px}.admin-login{max-width:480px;margin:8vh auto}.admin-login .btn{width:100%;margin-top:12px}
+    .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}.admin-tab{border:1px solid #30382b;background:#111610;color:#cbd2c5;border-radius:999px;padding:11px 16px;font:600 13px 'DM Sans';cursor:pointer}.admin-tab.active{background:#b9ff32;color:#10150b;border-color:#b9ff32}
+    .admin-section{display:none}.admin-section.active{display:block}.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.admin-stat{background:#111610;border:1px solid #293126;border-radius:16px;padding:16px}.admin-stat small{color:#a1aa9b}.admin-stat strong{display:block;font:700 28px 'Space Grotesk';margin-top:6px;color:#f5f7f1}
+    .admin-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.admin-toolbar select,.admin-toolbar input{max-width:260px}.admin-table-wrap{overflow:auto;border:1px solid #293126;border-radius:16px}.admin-table{width:100%;border-collapse:collapse;min-width:720px}.admin-table th,.admin-table td{padding:13px 14px;text-align:left;border-bottom:1px solid #252d23;font-size:13px}.admin-table th{color:#b9ff32;background:#111610;font-weight:700}.admin-table td{color:#e8ece3}.admin-table tr:last-child td{border-bottom:0}.table-action{border:0;background:transparent;color:#b9ff32;text-decoration:underline;cursor:pointer;font:600 13px 'DM Sans'}
+    .admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-form-grid label{display:flex;flex-direction:column;gap:7px;color:#dce2d7;font-size:13px}.admin-form-grid .wide{grid-column:1/-1}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;background:#0d120d;color:#f5f7f1;border:1px solid #35402f;border-radius:10px;padding:12px;font:14px 'DM Sans'}.admin-panel{background:#101610;border:1px solid #293126;border-radius:18px;padding:18px;margin:16px 0}.admin-panel h3{margin:0 0 14px;font:700 19px 'Space Grotesk'}.admin-panel .btn{margin-top:14px}.admin-muted{color:#9da799;font-size:13px}.pill{display:inline-flex;border:1px solid #3b4933;border-radius:999px;padding:4px 9px;font-size:11px;color:#c5d1bc;text-transform:capitalize}.pill.good{border-color:#668b32;color:#c8ff7b}.pill.warn{border-color:#a17c35;color:#ffd98a}.pill.bad{border-color:#934c4c;color:#ffaaaa}.empty-state{padding:24px;text-align:center;color:#9da799}.detail-panel{margin-top:18px}.hidden{display:none!important}
+    @media(max-width:700px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-grid{grid-template-columns:1fr}.admin-form-grid .wide{grid-column:auto}.dashboard-head{align-items:flex-start;gap:14px}}
+  </script>
+<script type="text/plain" id="html-admin"><header class="topbar"><a class="brand" href="./index.html">SCREAVIA<span>.</span></a><span class="muted">Restricted admin access</span></header>
+<main class="admin-shell">
+  <section class="admin-login" id="adminLogin">
+    <div class="eyebrow lime-text">RESTRICTED ACCESS</div><h1>Admin <span>console.</span></h1>
+    <p class="muted">Sign in with your authorised Firebase administrator account to manage creator applications, creator kits and assigned projects.</p>
+    <form id="adminLoginForm"><label>Email<input id="adminEmail" type="email" required autocomplete="username"></label><label>Password<input id="adminPassword" type="password" required autocomplete="current-password"></label><div id="adminError" class="form-error" role="alert"></div><button class="btn btn-primary" type="submit">Secure sign in ↗</button></form>
+  </section>
+
+  <section class="admin-dashboard hidden" id="adminDashboard">
+    <div class="dashboard-head"><div><div class="eyebrow lime-text">SCREAVIA OPERATIONS</div><h1>Admin workspace<span>.</span></h1><p class="muted" id="adminIdentity"></p></div><button class="btn btn-quiet" id="adminSignOut">Sign out</button></div>
+    <div class="admin-stats">
+      <div class="admin-stat"><small>Total applications</small><strong id="statTotal">0</strong></div><div class="admin-stat"><small>Pending approval</small><strong id="statPending">0</strong></div><div class="admin-stat"><small>Creator kits in process</small><strong id="statKits">0</strong></div><div class="admin-stat"><small>Active / assigned projects</small><strong id="statProjects">0</strong></div>
+    </div>
+    <nav class="admin-tabs" aria-label="Admin sections">
+      <button class="admin-tab active" data-tab="applications">Creator registrations</button><button class="admin-tab" data-tab="kits">Creator kit tracking</button><button class="admin-tab" data-tab="projects">Assigned projects</button>
+    </nav>
+
+    <section class="admin-section active" id="section-applications">
+      <div class="dashboard-head"><div><h2>Creator registrations</h2><p class="admin-muted">Review applications and approve, request more information or reject.</p></div><button class="btn btn-quiet" id="refreshApps">Refresh ↻</button></div>
+      <div class="admin-toolbar"><select id="statusFilter"><option value="all">All applications</option><option value="pending">Pending review</option><option value="needs_info">More information</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select><input id="applicationSearch" type="search" placeholder="Search creator / phone / city" aria-label="Search applications"></div>
+      <div id="applicationList" class="application-list"><p class="muted">Loading applications…</p></div><div id="detailPanel" class="detail-panel hidden"></div>
+    </section>
+
+    <section class="admin-section" id="section-kits">
+      <div class="dashboard-head"><div><h2>Creator kit delivery</h2><p class="admin-muted">Track black hoodie, ID card and collaboration letter fulfilment for approved creators.</p></div><button class="btn btn-quiet" id="refreshKits">Refresh ↻</button></div>
+      <div class="admin-panel"><h3>Update creator kit</h3><form id="kitForm" class="admin-form-grid">
+        <label>Creator UID<input name="uid" required placeholder="Paste approved creator UID"></label><label>Creator name<input name="creatorName" placeholder="Creator name"></label>
+        <label>Hoodie size<select name="hoodieSize"><option value="">Select size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select></label>
+        <label>Hoodie status<select name="hoodieStatus"><option>not_started</option><option>in_production</option><option>ready</option><option>dispatched</option><option>delivered</option></select></label>
+        <label>ID card status<select name="idCardStatus"><option>not_started</option><option>designing</option><option>printed</option><option>dispatched</option><option>delivered</option></select></label>
+        <label>Collaboration letter<select name="letterStatus"><option>not_generated</option><option>generated</option><option>sent</option></select></label>
+        <label>Courier partner<input name="courier" placeholder="Courier company"></label><label>Tracking / AWB number<input name="trackingNumber" placeholder="Tracking number"></label>
+        <label>Dispatch date<input name="dispatchDate" type="date"></label><label>Delivery date<input name="deliveryDate" type="date"></label>
+        <label class="wide">Admin notes<textarea name="notes" rows="2" placeholder="Kit notes / delivery issue"></textarea></label>
+        <div class="wide"><button class="btn btn-primary" type="submit">Save kit tracking</button><span class="admin-muted" id="kitFormMessage"></span></div>
+      </form></div>
+      <div class="admin-toolbar"><input id="kitSearch" type="search" placeholder="Search creator / UID / tracking no."></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Creator</th><th>Hoodie</th><th>ID card</th><th>Letter</th><th>Courier / tracking</th><th>Delivery</th></tr></thead><tbody id="kitRows"><tr><td colspan="6" class="empty-state">Sign in to load kit records.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="admin-section" id="section-projects">
+      <div class="dashboard-head"><div><h2>Creator project assignments</h2><p class="admin-muted">Create assignments and monitor creator acceptance, shoot progress and completion.</p></div><button class="btn btn-quiet" id="refreshProjects">Refresh ↻</button></div>
+      <div class="admin-panel"><h3>Assign a project</h3><form id="projectForm" class="admin-form-grid">
+        <label>Creator UID<input name="creatorUid" required placeholder="Approved creator UID"></label><label>Creator name<input name="creatorName" required placeholder="Creator name"></label>
+        <label>Project title<input name="title" required placeholder="e.g. Wedding highlight reel"></label><label>Project category<input name="category" placeholder="Wedding / Event / Product"></label>
+        <label>Client name<input name="clientName" placeholder="Client name"></label><label>Client phone<input name="clientPhone" type="tel" placeholder="Client contact"></label>
+        <label>Shoot date<input name="shootDate" type="date"></label><label>Location<input name="location" placeholder="Shoot location"></label>
+        <label>Creator payout (₹)<input name="creatorPayout" type="number" min="0" step="1" placeholder="Agreed payout"></label><label>Assignment status<select name="status"><option>assigned</option><option>accepted</option><option>declined</option><option>in_progress</option><option>completed</option><option>cancelled</option></select></label>
+        <label class="wide">Project brief / admin notes<textarea name="brief" rows="3" placeholder="Deliverables, timing, special instructions"></textarea></label>
+        <div class="wide"><button class="btn btn-primary" type="submit">Save project assignment</button><span class="admin-muted" id="projectFormMessage"></span></div>
+      </form></div>
+      <div class="admin-toolbar"><input id="projectSearch" type="search" placeholder="Search project / creator / client"></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Project</th><th>Creator</th><th>Shoot date</th><th>Location</th><th>Payout</th><th>Status</th></tr></thead><tbody id="projectRows"><tr><td colspan="6" class="empty-state">Sign in to load project assignments.</td></tr></tbody></table></div>
+    </section>
+  </section>
+</main></script>
+<script type="text/plain" id="js-admin">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, setDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const firebaseConfig = window.SCREAVIA_FIREBASE_CONFIG;
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=s=>__R.querySelector(s);const login=$("#adminLogin"),dash=$("#adminDashboard"),err=$("#adminError"),list=$("#applicationList"),detail=$("#detailPanel");
+let all=[],kits=[],projects=[],selectedApp=null;
+$("#adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();err.textContent="";try{await signInWithEmailAndPassword(auth,$("#adminEmail").value,$("#adminPassword").value);}catch(x){err.textContent="Sign-in failed. Check credentials and Firebase Authentication setup.";}});
+onAuthStateChanged(auth,async user=>{if(!user){login.classList.remove("hidden");dash.classList.add("hidden");return;}try{const token=await user.getIdTokenResult(true);if(token.claims.admin!==true){await signOut(auth);err.textContent="This account does not have administrator access.";login.classList.remove("hidden");return;}login.classList.add("hidden");dash.classList.remove("hidden");$("#adminIdentity").textContent=user.email;await Promise.all([loadApps(),loadKits(),loadProjects()]);}catch(e){console.error(e);err.textContent="Unable to verify admin access. Please try again.";}});
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeLink(url,label){if(!url)return "—";try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))return "Invalid link";return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label||u.hostname)} ↗</a>`;}catch{return "Invalid link";}}
+function item(label,val){return `<div class="detail-item"><small>${esc(label)}</small><div>${val||"—"}</div></div>`;}
+function dateText(v){if(!v)return "—";if(v.toDate)return v.toDate().toLocaleDateString("en-IN");return String(v);}
+function setStats(){$("#statTotal").textContent=all.length;$("#statPending").textContent=all.filter(x=>(x.status||"pending")==="pending").length;$("#statKits").textContent=kits.filter(x=>!(["delivered"].includes(x.hoodieStatus)&&["delivered"].includes(x.idCardStatus))).length;$("#statProjects").textContent=projects.filter(x=>!["completed","cancelled"].includes(x.status)).length;}
+async function loadApps(){list.innerHTML="<p class='muted'>Loading…</p>";try{const snap=await getDocs(query(collection(db,"applications"),orderBy("createdAt","desc")));all=snap.docs.map(d=>({id:d.id,...d.data()}));renderApps();setStats();}catch(e){console.error(e);list.innerHTML="<p class='form-error'>Could not load applications. Check admin claims and Firestore rules.</p>";}}
+function renderApps(){const filter=$("#statusFilter").value,term=$("#applicationSearch").value.trim().toLowerCase();const rows=all.filter(a=>(filter==="all"||(a.status||"pending")===filter)&&[a.fullName,a.phone,a.email,a.location?.city,a.location?.district,a.category].join(" ").toLowerCase().includes(term));list.innerHTML=rows.length?"":"<p class='empty-state'>No matching creator applications.</p>";rows.forEach(a=>{const el=document.createElement("button");el.className="application-row";el.innerHTML=`<div><strong>${esc(a.fullName||"Unnamed creator")}</strong><small>${esc(a.location?.city||a.location?.district||"")} · ${esc(a.category||"")} · ${esc(a.phone||a.email||"")}</small></div><div class='right'><span class='status-pill'>${esc(a.status||"pending")}</span><small>${dateText(a.createdAt)}</small></div>`;el.addEventListener("click",()=>showDetail(a));list.append(el);});}
+function showDetail(a){selectedApp=a;detail.classList.remove("hidden");const s=a.social||{},loc=a.location||{},eq=a.equipment||{};detail.innerHTML=`<div class="dashboard-head"><div><div class="eyebrow lime-text">APPLICATION DETAILS</div><h2>${esc(a.fullName)}</h2><span class="status-pill">${esc(a.status||"pending")}</span></div>${a.profilePhotoURL?`<img class="photo-preview" src="${esc(a.profilePhotoURL)}" alt="Creator profile photo">`:""}</div><div class="detail-grid">${item("Email",esc(a.email))}${item("Phone",esc(a.phone))}${item("Location",esc([loc.locality,loc.city,loc.district,loc.state,loc.pincode].filter(Boolean).join(", ")))}${item("Category",esc(a.category))}${item("Specialization",esc(a.specialization))}${item("Experience",esc(a.experience))}${item("Instagram",safeLink(s.instagramUrl,s.instagram||"Instagram"))}${item("Portfolio",safeLink(s.portfolioUrl,"Open portfolio"))}${item("Other work",(s.workLinks||[]).map((u,i)=>safeLink(u,`Work link ${i+1}`)).join("<br>")||"—")}${item("Equipment",esc([eq.primary,eq.other].filter(Boolean).join(" · ")))}${item("Services",esc((a.services||[]).join(", ")))}${item("Availability",esc(a.availability))}${item("Travel range",esc(a.travelRange))}${item("Starting price",a.startingPrice==null?"Not provided":`₹${Number(a.startingPrice).toLocaleString("en-IN")}`)}${item("Hoodie size",esc(a.hoodieSize))}${item("Application UID",esc(a.uid))}</div><label>Admin note / message to creator<textarea id="adminNote" rows="3" placeholder="Reason for decision or information required…">${esc(a.adminNote||"")}</textarea></label><div class="detail-actions"><button class="btn btn-primary" id="approve">Approve application</button><button class="btn btn-quiet" id="moreInfo">Request information</button><button class="btn danger" id="reject">Reject</button></div><p class="hint">Approval is an application decision only. Membership payment, kit fulfilment and project allocation are tracked separately below.</p>`;$("#approve").onclick=()=>changeStatus("approved");$("#moreInfo").onclick=()=>changeStatus("needs_info");$("#reject").onclick=()=>changeStatus("rejected");detail.scrollIntoView({behavior:"smooth",block:"start"});}
+async function changeStatus(status){const note=$("#adminNote").value.trim();if(status==="rejected"&&!confirm("Reject this application?"))return;try{await updateDoc(doc(db,"applications",selectedApp.uid),{status,adminNote:note,reviewedAt:serverTimestamp(),updatedAt:serverTimestamp()});selectedApp.status=status;selectedApp.adminNote=note;const i=all.findIndex(x=>x.uid===selectedApp.uid);if(i>=0)all[i]={...all[i],status,adminNote:note};renderApps();setStats();showDetail(selectedApp);alert("Application status updated.");}catch(e){console.error(e);alert("Could not update. Verify admin custom claim and Firestore rules.");}}
+async function loadKits(){try{const snap=await getDocs(collection(db,"creatorKits"));kits=snap.docs.map(d=>({id:d.id,...d.data()}));renderKits();setStats();}catch(e){console.error(e);$("#kitRows").innerHTML=`<tr><td colspan="6" class="empty-state">Could not load kit records. Check Firestore rules.</td></tr>`;}}
+function renderKits(){const term=$("#kitSearch").value.trim().toLowerCase();const rows=kits.filter(k=>[k.creatorName,k.uid,k.trackingNumber,k.courier].join(" ").toLowerCase().includes(term));$("#kitRows").innerHTML=rows.length?rows.map(k=>`<tr><td><strong>${esc(k.creatorName||"Creator")}</strong><br><small>${esc(k.uid||k.id)}</small></td><td>${esc(k.hoodieSize||"—")}<br><span class="pill">${esc(k.hoodieStatus||"not_started").replaceAll("_"," ")}</span></td><td><span class="pill">${esc(k.idCardStatus||"not_started").replaceAll("_"," ")}</span></td><td><span class="pill">${esc(k.letterStatus||"not_generated").replaceAll("_"," ")}</span></td><td>${esc(k.courier||"—")}<br>${esc(k.trackingNumber||"")}</td><td>${esc(k.deliveryDate||"Pending")}</td></tr>`).join(""):`<tr><td colspan="6" class="empty-state">No kit records yet. Add a creator kit update above.</td></tr>`;}
+$("#kitForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),d=Object.fromEntries(f.entries()),uid=d.uid.trim();delete d.uid;try{await setDoc(doc(db,"creatorKits",uid),{...d,uid,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid},{merge:true});$("#kitFormMessage").textContent="Kit tracking saved.";e.currentTarget.reset();await loadKits();}catch(x){console.error(x);$("#kitFormMessage").textContent="Save failed. Check Firestore rules and creator UID.";}});
+async function loadProjects(){try{const snap=await getDocs(query(collection(db,"creatorProjects"),orderBy("createdAt","desc")));projects=snap.docs.map(d=>({id:d.id,...d.data()}));renderProjects();setStats();}catch(e){console.error(e);$("#projectRows").innerHTML=`<tr><td colspan="6" class="empty-state">Could not load projects. Check Firestore rules or create the collection on first assignment.</td></tr>`;}}
+function renderProjects(){const term=$("#projectSearch").value.trim().toLowerCase();const rows=projects.filter(p=>[p.title,p.creatorName,p.clientName,p.location,p.category].join(" ").toLowerCase().includes(term));$("#projectRows").innerHTML=rows.length?rows.map(p=>`<tr><td><strong>${esc(p.title||"Untitled")}</strong><br><small>${esc(p.category||"")} · ${esc(p.clientName||"")}</small></td><td>${esc(p.creatorName||"—")}<br><small>${esc(p.creatorUid||"")}</small></td><td>${esc(p.shootDate||"—")}</td><td>${esc(p.location||"—")}</td><td>${p.creatorPayout?`₹${Number(p.creatorPayout).toLocaleString("en-IN")}`:"—"}</td><td><span class="pill">${esc(p.status||"assigned").replaceAll("_"," ")}</span></td></tr>`).join(""):`<tr><td colspan="6" class="empty-state">No project assignments yet.</td></tr>`;}
+$("#projectForm").addEventListener("submit",async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget).entries());d.creatorPayout=d.creatorPayout?Number(d.creatorPayout):null;try{const id=crypto.randomUUID();await setDoc(doc(db,"creatorProjects",id),{...d,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),createdBy:auth.currentUser.uid});$("#projectFormMessage").textContent="Project assignment saved.";e.currentTarget.reset();await loadProjects();}catch(x){console.error(x);$("#projectFormMessage").textContent="Could not save assignment. Check Firestore rules.";}});
+$("#statusFilter").addEventListener("change",renderApps);$("#applicationSearch").addEventListener("input",renderApps);$("#kitSearch").addEventListener("input",renderKits);$("#projectSearch").addEventListener("input",renderProjects);$("#refreshApps").onclick=loadApps;$("#refreshKits").onclick=loadKits;$("#refreshProjects").onclick=loadProjects;$("#adminSignOut").onclick=()=>signOut(auth);
+__R.querySelectorAll(".admin-tab").forEach(b=>b.addEventListener("click",()=>{__R.querySelectorAll(".admin-tab").forEach(x=>x.classList.toggle("active",x===b));__R.querySelectorAll(".admin-section").forEach(x=>x.classList.toggle("active",x.id===`section-${b.dataset.tab}`));}));
+
+</script>
+
+<style>
+.sc-page{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;z-index:99999;display:none;background:#050706}
+</style>
+<script>
+(function(){
+  var ROUTES={'#/creator':{id:'creator',title:'SCREAVIA | Creator Partner Registration'},'#/admin':{id:'admin',title:'SCREAVIA | Admin Console'}};
+  var LINKS={'./index.html':'#/','./admin.html':'#/admin','./become-a-creator.html':'#/creator','index.html':'#/','admin.html':'#/admin'};
+  var homeTitle=document.title, pages={};
+  function txt(id){return document.getElementById(id).textContent}
+  function build(id){
+    var host=document.createElement('div');
+    host.className='sc-page';host.id='sc-page-'+id;
+    var root=host.attachShadow({mode:'open'});
+    root.innerHTML='<style>'+txt('css-'+id)+'</style>'+txt('html-'+id);
+    root.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+      var h=LINKS[a.getAttribute('href')];
+      if(h){e.preventDefault();window.screaviaGo(h)}
+    });
+    document.body.appendChild(host);
+    var s=document.createElement('script');s.type='module';
+    s.textContent='const __R=document.getElementById("sc-page-'+id+'").shadowRoot;const __PAGE=document.getElementById("sc-page-'+id+'");\n'+txt('js-'+id);
+    document.body.appendChild(s);
+    return host;
+  }
+  function route(h){
+    if(typeof h!=='string')h=location.hash;
+    Object.keys(pages).forEach(function(k){pages[k].style.display='none'});
+    var r=ROUTES[h];
+    if(r){
+      if(!pages[r.id])pages[r.id]=build(r.id);
+      pages[r.id].style.display='block';
+      pages[r.id].scrollTop=0;
+      document.documentElement.style.overflow='hidden';
+      document.title=r.title;
+    }else{
+      document.documentElement.style.overflow='';
+      document.title=homeTitle;
+    }
+  }
+  window.screaviaGo=function(h){
+    try{if(location.hash!==h)location.hash=h}catch(e){}
+    route(h);
+  };
+  window.addEventListener('hashchange',function(){route(location.hash)});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){route(location.hash)});else route(location.hash);
+})();
+</script>
+</body></html>
