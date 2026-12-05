@@ -212,11 +212,11 @@ footer{margin-top:0}
 <div class="field"><label>Date *</label><input name="date" type="date" required></div><div class="field"><label>Preferred time</label><input name="time" type="time"></div><div class="field full"><label>Location / city *</label><input name="location" required placeholder="Shoot address or city"></div><div class="field full"><label>Additional details</label><textarea name="details" placeholder="Event, content style, preferences, etc."></textarea></div>
 </div><button class="btn btn-lime" type="submit" style="width:100%">Confirm</button></form></div></div>
 
-<div class="modal" id="partnerModal"><div class="modalbox"><button class="close" onclick="closeModal('partnerModal')">×</button><h2>Become a <span class="lime">Screavia Creator</span></h2><p style="color:#aaa">Apply to join our creator community.</p><form id="partnerForm"><div class="field"><label>Full name *</label><input name="name" required></div><div class="field"><label>Phone *</label><input name="phone" required type="tel"></div><div class="field"><label>City *</label><input name="city" required></div><div class="field"><label>Instagram / portfolio link</label><input name="portfolio" type="url" placeholder="https://"></div><div class="field"><label>Device you shoot with</label><input name="device" placeholder="iPhone model"></div><div class="field"><label>Experience</label><textarea name="experience" placeholder="Tell us about your shooting and editing experience"></textarea></div><button class="btn btn-lime" style="width:100%">Confirm application</button></form></div></div>
+<div class="modal" id="partnerModal"><div class="modalbox"><button class="close" onclick="closeModal('partnerModal')">×</button><h2>Become a <span class="lime">Screavia Creator</span></h2><p style="color:#aaa">Fill in your details. Tapping Confirm opens WhatsApp so you can send your application to our team.</p><form id="partnerForm"><div class="field"><label>Full name *</label><input name="name" required></div><div class="field"><label>Phone *</label><input name="phone" required type="tel"></div><div class="field"><label>City *</label><input name="city" required></div><div class="field"><label>Instagram / portfolio link</label><input name="portfolio" type="url" placeholder="https://"></div><div class="field"><label>Device you shoot with</label><input name="device" placeholder="iPhone model"></div><div class="field"><label>Experience</label><textarea name="experience" placeholder="Tell us about your shooting and editing experience"></textarea></div><button class="btn btn-lime" style="width:100%">Confirm application</button></form></div></div>
 <div class="toast" id="toast"></div>
 <script>
 function openBooking(pkg){document.getElementById('bookingModal').classList.add('show');if(pkg)document.getElementById('packageSelect').value=pkg}
-function openPartner(){window.location.href='become-a-creator.html'}
+function openPartner(){document.getElementById('partnerModal').classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 function toastMsg(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
 const PX='https://videos.pexels.com/video-files/';
@@ -239,12 +239,13 @@ show(0,true);setInterval(()=>show(i+1),3500)})();
 document.querySelectorAll('.faqquestion').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
 const WA_NUMBER='919491219300';
-function sendWhatsApp(text){const url='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text);const w=window.open(url,'_blank');if(!w)window.location.href=url}
+const WA_CREATOR='919491218950';
+function sendWhatsApp(text,num){const url='https://wa.me/'+(num||WA_NUMBER)+'?text='+encodeURIComponent(text);const w=window.open(url,'_blank');if(!w)window.location.href=url}
 document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));let arr=JSON.parse(localStorage.getItem('screavia_booking_requests')||'[]');arr.push({...data,submittedAt:new Date().toISOString(),status:'Sent via WhatsApp'});localStorage.setItem('screavia_booking_requests',JSON.stringify(arr));
 const msg='*New Booking Request - Screavia*\n\n'+'Name: '+data.name+'\n'+'Phone: '+data.phone+'\n'+'Package: '+data.package+'\n'+'Shoot type: '+(data.type||'-')+'\n'+'Date: '+data.date+'\n'+'Preferred time: '+(data.time||'-')+'\n'+'Location: '+data.location+'\n'+'Details: '+(data.details||'-');
 sendWhatsApp(msg);closeModal('bookingModal');e.target.reset();toastMsg('Opening WhatsApp to confirm your booking...')});
 document.getElementById('partnerForm').addEventListener('submit',e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));let arr=JSON.parse(localStorage.getItem('screavia_creator_applications')||'[]');arr.push({...data,submittedAt:new Date().toISOString(),status:'Sent via WhatsApp'});localStorage.setItem('screavia_creator_applications',JSON.stringify(arr));
 const msg='*New Creator Application - Screavia*\n\n'+'Name: '+data.name+'\n'+'Phone: '+data.phone+'\n'+'City: '+data.city+'\n'+'Instagram/Portfolio: '+(data.portfolio||'-')+'\n'+'Device: '+(data.device||'-')+'\n'+'Experience: '+(data.experience||'-');
-sendWhatsApp(msg);closeModal('partnerModal');e.target.reset();toastMsg('Opening WhatsApp to send your application...')});
+sendWhatsApp(msg,WA_CREATOR);closeModal('partnerModal');e.target.reset();toastMsg('Opening WhatsApp to send your application...')});
 </script>
 </body></html>
